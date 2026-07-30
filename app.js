@@ -3,6 +3,7 @@ const STORAGE_KEY = "todos";
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
 const list = document.getElementById("todo-list");
+const counter = document.getElementById("todo-counter");
 
 function loadTodos() {
   const raw = localStorage.getItem(STORAGE_KEY);
@@ -16,6 +17,9 @@ function saveTodos(todos) {
 function render() {
   const todos = loadTodos();
   list.innerHTML = "";
+
+  const completedCount = todos.filter((t) => t.completed).length;
+  counter.textContent = `${completedCount} / ${todos.length} tasks completed`;
 
   if (todos.length === 0) {
     const empty = document.createElement("li");
