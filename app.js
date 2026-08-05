@@ -42,7 +42,13 @@ function render() {
     const text = document.createElement("span");
     text.className = "todo-text";
     text.textContent = todo.text;
-    text.addEventListener("click", () => startEditing(item, todo));
+    text.addEventListener("click", () => {
+      if (todo.completed) {
+        showEditBlockedMessage(item);
+      } else {
+        startEditing(item, todo);
+      }
+    });
 
     const deleteBtn = document.createElement("button");
     deleteBtn.className = "delete-btn";
@@ -79,6 +85,22 @@ function startEditing(item, todo) {
       editInput.blur();
     }
   });
+}
+
+function showEditBlockedMessage(item) {
+  const existing = list.querySelector(".edit-blocked-message");
+  if (existing) existing.remove();
+
+  const message = document.createElement("p");
+  message.className = "edit-blocked-message";
+  message.textContent = "Inline editing for completed tasks is not allowed.";
+  item.after(message);
+
+  const removeMessage = () => message.remove();
+  setTimeout(removeMessage, 3000);
+  document.addEventListener("click", (e) => {
+    if (e.target !== item.querySelector(".todo-text")) removeMessage();
+  }, { once: true });
 }
 
 function editTodoText(id, newText) {
