@@ -90,6 +90,21 @@ h1 {
 .todo-item .todo-text {
   flex: 1;
   word-break: break-word;
+  cursor: text;
+}
+
+.todo-item .todo-edit-input {
+  flex: 1;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid #4a90e2;
+  background: transparent;
+}
+
+.todo-item .todo-edit-input:focus {
+  outline: none;
 }
 
 .todo-item.completed .todo-text {

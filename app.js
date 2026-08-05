@@ -42,6 +42,7 @@ function render() {
     const text = document.createElement("span");
     text.className = "todo-text";
     text.textContent = todo.text;
+    text.addEventListener("click", () => startEditing(item, todo));
 
     const deleteBtn = document.createElement("button");
     deleteBtn.className = "delete-btn";
@@ -54,6 +55,40 @@ function render() {
     item.appendChild(deleteBtn);
     list.appendChild(item);
   });
+}
+
+function startEditing(item, todo) {
+  const textSpan = item.querySelector(".todo-text");
+
+  const editInput = document.createElement("input");
+  editInput.type = "text";
+  editInput.className = "todo-edit-input";
+  editInput.value = todo.text;
+
+  item.replaceChild(editInput, textSpan);
+  editInput.focus();
+  editInput.select();
+
+  editInput.addEventListener("blur", () => {
+    const newText = editInput.value.trim();
+    editTodoText(todo.id, newText || todo.text);
+  });
+
+  editInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      editInput.blur();
+    }
+  });
+}
+
+function editTodoText(id, newText) {
+  const todos = loadTodos();
+  const todo = todos.find((t) => t.id === id);
+  if (todo) {
+    todo.text = newText;
+    saveTodos(todos);
+    render();
+  }
 }
 
 function addTodo(text) {
