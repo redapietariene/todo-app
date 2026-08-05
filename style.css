@@ -1,3 +1,33 @@
+:root {
+  --bg: #f4f4f7;
+  --text: #222;
+  --card-bg: #fff;
+  --card-shadow: rgba(0, 0, 0, 0.08);
+  --border: #eee;
+  --muted: #666;
+  --muted-light: #999;
+  --input-border: #ccc;
+  --accent: #4a90e2;
+  --accent-hover: #3a7bc8;
+  --danger: #c0392b;
+  --danger-hover: #e74c3c;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1a1a1e;
+  --text: #e4e4e7;
+  --card-bg: #40404a;
+  --card-shadow: rgba(0, 0, 0, 0.4);
+  --border: #55555f;
+  --muted: #d4d4da;
+  --muted-light: #aeaeb6;
+  --input-border: #63636d;
+  --accent: #4a90e2;
+  --accent-hover: #5c9ee8;
+  --danger: #e05a4a;
+  --danger-hover: #ea6f60;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -9,24 +39,91 @@ body {
   justify-content: center;
   align-items: flex-start;
   padding: 48px 16px;
-  background: #f4f4f7;
+  background: var(--bg);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #222;
+  color: var(--text);
 }
 
 .app {
   width: 100%;
   max-width: 420px;
-  background: #fff;
+  background: var(--card-bg);
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px var(--card-shadow);
   padding: 24px;
 }
 
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
 h1 {
-  margin: 0 0 16px;
+  margin: 0;
   font-size: 24px;
-  text-align: center;
+}
+
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-switch-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.theme-switch-toggle {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+}
+
+.theme-switch-toggle input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.theme-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--input-border);
+  transition: background-color 0.2s;
+}
+
+.theme-switch-track::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  box-shadow: 0 1px 2px var(--card-shadow);
+  transition: transform 0.2s;
+}
+
+.theme-switch-toggle input:checked + .theme-switch-track {
+  background: var(--accent);
+}
+
+.theme-switch-toggle input:checked + .theme-switch-track::before {
+  transform: translateX(16px);
+}
+
+.theme-switch-toggle input:focus-visible + .theme-switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .todo-form {
@@ -39,13 +136,15 @@ h1 {
   flex: 1;
   padding: 10px 12px;
   font-size: 14px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--input-border);
   border-radius: 4px;
+  background: var(--card-bg);
+  color: var(--text);
 }
 
 .todo-form input:focus {
   outline: none;
-  border-color: #4a90e2;
+  border-color: var(--accent);
 }
 
 .todo-form button {
@@ -53,19 +152,19 @@ h1 {
   font-size: 14px;
   border: none;
   border-radius: 4px;
-  background: #4a90e2;
+  background: var(--accent);
   color: #fff;
   cursor: pointer;
 }
 
 .todo-form button:hover {
-  background: #3a7bc8;
+  background: var(--accent-hover);
 }
 
 .todo-counter {
   margin: 0 0 16px;
   font-size: 13px;
-  color: #666;
+  color: var(--muted);
   text-align: center;
 }
 
@@ -83,7 +182,7 @@ h1 {
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid #eee;
+  border: 1px solid var(--border);
   border-radius: 4px;
 }
 
@@ -99,7 +198,7 @@ h1 {
   color: inherit;
   padding: 0;
   border: none;
-  border-bottom: 1px solid #4a90e2;
+  border-bottom: 1px solid var(--accent);
   background: transparent;
 }
 
@@ -109,13 +208,13 @@ h1 {
 
 .todo-item.completed .todo-text {
   text-decoration: line-through;
-  color: #999;
+  color: var(--muted-light);
 }
 
 .todo-item .delete-btn {
   border: none;
   background: transparent;
-  color: #c0392b;
+  color: var(--danger);
   font-size: 16px;
   cursor: pointer;
   line-height: 1;
@@ -123,18 +222,18 @@ h1 {
 }
 
 .todo-item .delete-btn:hover {
-  color: #e74c3c;
+  color: var(--danger-hover);
 }
 
 .edit-blocked-message {
   margin: 4px 0 0;
   padding: 0 12px;
   font-size: 12px;
-  color: #c0392b;
+  color: var(--danger);
 }
 
 .empty-message {
   text-align: center;
-  color: #999;
+  color: var(--muted-light);
   padding: 16px 0;
 }

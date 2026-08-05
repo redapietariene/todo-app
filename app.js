@@ -1,9 +1,24 @@
 const STORAGE_KEY = "todos";
+const THEME_KEY = "theme";
 
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
 const list = document.getElementById("todo-list");
 const counter = document.getElementById("todo-counter");
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.checked = theme === "dark";
+}
+
+themeToggle.addEventListener("change", () => {
+  const next = themeToggle.checked ? "dark" : "light";
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+});
+
+applyTheme(localStorage.getItem(THEME_KEY) || "light");
 
 function loadTodos() {
   const raw = localStorage.getItem(STORAGE_KEY);
