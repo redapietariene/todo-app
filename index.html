@@ -8,7 +8,17 @@
 </head>
 <body>
   <div class="app">
-    <h1>Todo</h1>
+    <div class="app-header">
+      <h1>Todo</h1>
+      <div class="theme-switch">
+        <span class="theme-switch-label">Light</span>
+        <label class="theme-switch-toggle">
+          <input type="checkbox" id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="theme-switch-track"></span>
+        </label>
+        <span class="theme-switch-label">Dark</span>
+      </div>
+    </div>
     <form id="todo-form" class="todo-form">
       <input type="text" id="todo-input" placeholder="Add a new task..." autocomplete="off">
       <button type="submit">Add</button>
