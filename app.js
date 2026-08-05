@@ -24,7 +24,7 @@ function render() {
   if (todos.length === 0) {
     const empty = document.createElement("li");
     empty.className = "empty-message";
-    empty.textContent = "No tasks yet.";
+    empty.textContent = "No tasks yet. Add your first one above.";
     list.appendChild(empty);
     return;
   }
